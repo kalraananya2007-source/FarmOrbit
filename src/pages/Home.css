@@ -482,34 +482,35 @@
   margin: 0 auto;
 }
 
+
 .feature-grid {
   display: grid;
-
-  grid-template-columns: repeat(4, 1fr);
-
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 320px;
+justify-content: center;
 }
+
+
 
 .feature-card {
   background-color: #ffffff;
-
   border: 1px solid #e0e6de;
-
   border-radius: 10px;
-
   padding: 26px 20px;
 
   text-align: center;
-
-  /* For React Router Link */
-
   text-decoration: none;
-
   color: inherit;
-
   cursor: pointer;
 
-  /* Smooth hover effect */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
 
   transition:
     transform 0.2s ease,
@@ -532,17 +533,15 @@
 }
 
 .feature-card h3 {
-  color: #1b5e20;
-
-  margin-bottom: 8px;
-
-  font-size: 18px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .feature-card p {
-  font-size: 14px;
-
-  color: #666666;
+  min-height: 60px;
+  line-height: 1.5;
 }
 
 

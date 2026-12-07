@@ -82,8 +82,6 @@ adviceModerate: "🌾 Weather conditions are moderate. Continue regular crop car
     farmerCommunityText:
       "A space for farmers to ask questions and share their experience.",
 
-    marketPrice: "Market Price",
-
     cropRecommendation: "Crop Recommendation",
 
     whyFarmOrbit: "Why FarmOrbit?",
@@ -300,8 +298,6 @@ registrationSuccessful: "पंजीकरण सफल!",
     farmerCommunityText:
       "किसानों के लिए सवाल पूछने और अपने अनुभव साझा करने की जगह।",
 
-    marketPrice: "बाज़ार भाव",
-
     cropRecommendation: "फसल सुझाव",
 
     whyFarmOrbit: "FarmOrbit क्यों?",
@@ -467,8 +463,6 @@ registrationSuccessful: "ਪੰਜੀਕਰਨ ਸਫਲ!",
 
     farmerCommunityText:
       "ਕਿਸਾਨਾਂ ਲਈ ਸਵਾਲ ਪੁੱਛਣ ਅਤੇ ਆਪਣੇ ਤਜਰਬੇ ਸਾਂਝੇ ਕਰਨ ਦੀ ਜਗ੍ਹਾ।",
-
-    marketPrice: "ਬਾਜ਼ਾਰ ਭਾਅ",
 
     cropRecommendation: "ਫਸਲ ਦੀ ਸਿਫਾਰਸ਼",
 

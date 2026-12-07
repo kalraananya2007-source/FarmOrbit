@@ -55,17 +55,7 @@ function Navbar() {
             >
               {t("weather")}
             </NavLink>
-          </li>
-
-          <li>
-            <NavLink
-              to="/market-price"
-              className="module-nav-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t("marketPrice")}
-            </NavLink>
-          </li>
+          </li>         
 
           <li>
             <NavLink

@@ -3,7 +3,6 @@ import './Home.css';
 import { Link, useNavigate } from 'react-router-dom';
 
 import cropImg from '../assets/crop.jpg';
-import marketplaceImg from '../assets/marketplace.jpg';
 import weatherImg from '../assets/weather.jpg';
 import communityImg from '../assets/community.jpg';
 
@@ -16,13 +15,6 @@ const features = [
     titleKey: 'cropManagement',
     descKey: 'cropManagementText',
     link: '/crop-recommendation',
-    
-  },
-  {
-    image: marketplaceImg,
-    titleKey: 'marketplace',
-    descKey: 'marketplaceText',
-    link: '/market-price',
     
   },
   {

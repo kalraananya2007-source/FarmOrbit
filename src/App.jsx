@@ -10,9 +10,7 @@ import Farmer from './components/farmer';
 import Weather from './weather/weather';
 import Profile from './components/profile.jsx';
 import Login from './pages/login';
-
 import CropRecommendations from './weather/croprec';
-import MarketPrice from './weather/marketprice';
 import Register from './pages/Register';
 
 import AddCrop from './pages/AddCrop';
@@ -39,9 +37,6 @@ function App() {
         <Route path="/my-farms" element={<MyFarms />} />
         {/* Crop Recommendation */}
         <Route path="/crop-recommendation" element={<CropRecommendations />} />
-
-        {/* Market Price */}
-        <Route path="/market-price" element={<MarketPrice />} />
 
         {/* Login */}
         <Route path="/login" element={<Login />} />
