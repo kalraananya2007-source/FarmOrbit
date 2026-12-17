@@ -1,28 +1,183 @@
+/* FarmOrbit - Add Crop Page Styles */
+
+.add-crop-page {
+  width: 100%;
+  min-height: calc(100vh - 75px);
+  padding: 44px 20px 64px;
+  background:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.74) 0%, rgba(241, 245, 249, 0.84) 100%),
+    url("https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=1800&q=80&auto=format&fit=crop")
+    center/cover fixed no-repeat;
+}
+
 .add-crop {
-  max-width: 600px;
-  margin: 40px auto;
-  padding: 30px;
+  max-width: 740px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.add-crop h1 {
-  margin-bottom: 20px;
+.add-crop-header {
+  background:
+    linear-gradient(135deg, rgba(15, 61, 36, 0.92) 0%, rgba(21, 128, 61, 0.84) 100%),
+    url("https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=1200&q=80&auto=format&fit=crop")
+    center/cover no-repeat;
+  color: #ffffff;
+  padding: 36px 34px;
 }
 
-.add-crop form {
+.add-crop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(74, 222, 128, 0.2);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  animation: floatSlow 3.5s ease-in-out infinite;
+}
+
+.add-crop-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: #ffffff;
+}
+
+.add-crop-header p {
+  margin: 0;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.add-crop-form {
+  padding: 30px 34px 34px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 18px;
 }
 
-.add-crop input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
-.add-crop button {
-  padding: 10px;
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #22322a;
+}
+
+.form-field label i {
+  color: #2e7d32;
+  font-size: 14px;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d2dfd1;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14.5px;
+  color: #22322a;
+  background-color: #fbfcfa;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-field input::placeholder {
+  color: #9aa89e;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #2e7d32;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+}
+
+.add-crop .error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #ffebee;
+  border: 1px solid #ffcdd2;
+  color: #c62828;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.add-crop-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 14px 22px;
   border: none;
-  border-radius: 5px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 6px 16px rgba(27, 94, 32, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.add-crop-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(27, 94, 32, 0.28);
+}
+
+.add-crop-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 680px) {
+  .add-crop-page {
+    padding: 20px 14px 48px;
+  }
+
+  .add-crop-header {
+    padding: 22px 20px;
+  }
+
+  .add-crop-header h1 {
+    font-size: 22px;
+  }
+
+  .add-crop-form {
+    padding: 22px 20px 26px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
 }
