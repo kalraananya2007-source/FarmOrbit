@@ -1,108 +1,141 @@
-
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import './Navbar.css';
+import { useState } from "react";
+import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useLanguage } from "../Languagecontext";
+import { useAuth } from "../context/AuthContext";
+import "./Navbar.css";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { language, setLanguage, t } = useLanguage();
 
-  function toggleMenu() {
-    setMenuOpen(!menuOpen);
+  const { language, setLanguage } = useLanguage();
+  const { isLoggedIn, logout, loading } = useAuth();
+
+  const navigate = useNavigate();
+
+  function closeMenu() {
+    setMenuOpen(false);
   }
 
+  function handleLogout() {
+    logout();
+    closeMenu();
+    navigate("/", { replace: true });
+  }
+
+  const navLinkClass = ({ isActive }) =>
+    isActive ? "nav-link active" : "nav-link";
+
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main navigation">
       <div className="navbar-container">
-
-        <select
-          value={language}
-          onChange={(e) => setLanguage(e.target.value)}
-        >
-          <option value="en">English</option>
-          <option value="hi">हिन्दी</option>
-          <option value="pa">ਪੰਜਾਬੀ</option>
-        </select>
-
-        <Link to="/" className="navbar-logo">
-          🌱 FarmOrbit
+        {/* Brand */}
+        <Link to="/" className="navbar-logo" onClick={closeMenu}>
+          <span className="brand-icon" aria-hidden="true">🌱</span>
+          <span>
+            Farm<span className="brand-highlight">Orbit</span>
+          </span>
         </Link>
 
-        <div className="menu-icon" onClick={toggleMenu}>
-          {menuOpen ? '✕' : '☰'}
-        </div>
-
-        <ul className={menuOpen ? 'navbar-links active' : 'navbar-links'}>
-
-          <li>
-            <Link to="/" onClick={() => setMenuOpen(false)}>
-              {t("home")}
-            </Link>
-          </li>
-
-          <li>
-            <Link to="/farmer" onClick={() => setMenuOpen(false)}>
-              {t("farmer")}
-            </Link>
-          </li>
-
-          <li>
-            <NavLink
-              to="/weather"
-              className="module-nav-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t("weather")}
+        {/* Navigation Links */}
+        <div className={`navbar-menu ${menuOpen ? "menu-open" : ""}`}>
+          <div className="navbar-links">
+            <NavLink to="/" end className={navLinkClass} onClick={closeMenu}>
+              Home
             </NavLink>
-          </li>         
-
-          <li>
+            <NavLink to="/farmer" className={navLinkClass} onClick={closeMenu}>
+              Farmer Dashboard
+            </NavLink>
+            <NavLink to="/my-crops" className={navLinkClass} onClick={closeMenu}>
+              My Crops
+            </NavLink>
+            <NavLink to="/add-crop" className={navLinkClass} onClick={closeMenu}>
+              Add Crop
+            </NavLink>
+            <NavLink to="/weather" className={navLinkClass} onClick={closeMenu}>
+              Weather
+            </NavLink>
             <NavLink
               to="/crop-recommendation"
-              className="module-nav-link"
-              onClick={() => setMenuOpen(false)}
+              className={navLinkClass}
+              onClick={closeMenu}
             >
-              {t("cropInformation")}
+              Crop Recommendations
             </NavLink>
-          </li>
+          </div>
 
-          <li>
-            <Link
-              to="/my-crops"
-              onClick={() => setMenuOpen(false)}
+          <div className="navbar-right">
+            {/* Language Selector */}
+            <select
+              className="language-select"
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              aria-label="Select language"
             >
-              {t("myCrops")}
-            </Link>
-          </li>
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="pa">ਪੰਜਾਬੀ</option>
+            </select>
 
-          <li className="navbar-buttons">
+            {/* Authentication Buttons */}
+            <div className="navbar-actions">
+              {!loading &&
+                (isLoggedIn ? (
+                  <>
+                    <NavLink
+                      to="/farmer/profile"
+                      className={({ isActive }) =>
+                        isActive ? "nav-profile active" : "nav-profile"
+                      }
+                      onClick={closeMenu}
+                    >
+                      <i className="bi bi-person-circle" aria-hidden="true" />
+                      <span>Profile</span>
+                    </NavLink>
 
-            <Link
-              to="/login"
-              onClick={() => setMenuOpen(false)}
-            >
-              <button className="btn btn-outline">
-                {t("login")}
-              </button>
-            </Link>
+                    <button
+                      type="button"
+                      className="nav-logout"
+                      onClick={handleLogout}
+                    >
+                      Logout
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      to="/login"
+                      className="nav-login"
+                      onClick={closeMenu}
+                    >
+                      Log in
+                    </Link>
 
-            <Link
-              to="/register"
-              onClick={() => setMenuOpen(false)}
-            >
-              <button className="btn btn-primary">
-                {t("register")}
-              </button>
-            </Link>
+                    <Link
+                      to="/register"
+                      className="nav-register"
+                      onClick={closeMenu}
+                    >
+                      Register
+                    </Link>
+                  </>
+                ))}
+            </div>
+          </div>
+        </div>
 
-          </li>
-
-        </ul>
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
       </div>
     </nav>
   );
 }
 
 export default Navbar;
-

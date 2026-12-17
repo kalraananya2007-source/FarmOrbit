@@ -1,38 +1,46 @@
-import { Link } from 'react-router-dom';
-import './Footer.css';
+
+import { Link } from "react-router-dom";
+import "./Footer.css";
 
 function Footer() {
   return (
     <footer className="footer">
+
       <div className="footer-container">
+
         <div className="footer-about">
-          <h3>🌱 FarmOrbit</h3>
+          <Link to="/" className="footer-logo">
+            🌱 FarmOrbit
+          </Link>
+
           <p>
-            FarmOrbit is a platform built to help farmers manage their crops,
-            connect with buyers, and get the right information at the right time.
+            Empowering agriculture through accessible technology,
+            useful information and smarter farming solutions.
           </p>
         </div>
 
         <div className="footer-links">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/farmer">Farmer Module</Link></li>
-            <li><Link to="/marketplace">Marketplace</Link></li>
-            <li><Link to="/login">Login</Link></li>
-          </ul>
+          <h4>Explore</h4>
+          <a href="/#home">Home</a>
+          <a href="/#features">Our Features</a>
+          <a href="/#about">About Us</a>
         </div>
 
-        <div className="footer-team">
-          <h4>Project Info</h4>
-          <p>Semester Project - FarmOrbit</p>
-          <p>Front End Engineering-II</p>
+        <div className="footer-links">
+          <h4>Get Started</h4>
+          <Link to="/login">Login</Link>
+          <Link to="/register">Create Account</Link>
         </div>
+
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} FarmOrbit. All rights reserved.</p>
+        <p>
+          © {new Date().getFullYear()} FarmOrbit.
+          Built with care for a better agricultural future.
+        </p>
       </div>
+
     </footer>
   );
 }
