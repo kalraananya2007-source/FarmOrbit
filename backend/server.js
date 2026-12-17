@@ -22,6 +22,10 @@ app.get('/api/health', (req, res) => {
 });
 
 async function startServer() {
+  if (!process.env.JWT_SECRET) {
+    console.error("JWT_SECRET is missing. Create backend/.env using backend/.env.example.");
+    process.exit(1);
+  }
   await connectDB();
 
   app.listen(PORT, () => {

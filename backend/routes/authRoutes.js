@@ -3,6 +3,7 @@ import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -135,6 +136,19 @@ router.post("/login", async (req, res) => {
       message: "Login failed. Please try again.",
     });
   }
+});
+
+// Check whether the saved login token is still valid.
+router.get("/me", authMiddleware, (req, res) => {
+  res.status(200).json({
+    user: {
+      id: req.user._id,
+      name: req.user.name,
+      email: req.user.email,
+      phone: req.user.phone,
+      role: req.user.role,
+    },
+  });
 });
 
 export default router;
