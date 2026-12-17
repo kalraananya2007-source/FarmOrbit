@@ -8,11 +8,13 @@ body {
 }
 
 .login-page {
-  min-height: 100vh;
-  background-color: #eaf6ec;
+  min-height: calc(100vh - 75px);
+  background: radial-gradient(circle at top right, #dcfce7 0%, #f8fafc 48%, #ecfdf5 100%);
+  display: flex;
+  flex-direction: column;
 }
 
-.navbar {
+.login-page .login-page .navbar {
   height: 150px;
   background-color: white;
   display: flex;
@@ -80,12 +82,15 @@ body {
 }
 
 .login-card {
-  width: 450px;
-  background-color: white;
-  padding: 45px 50px;
-  border-radius: 18px;
-  box-shadow: 0 8px 30px rgba(25, 92, 40, 0.15);
+  width: 100%;
+  max-width: 440px;
+  background-color: #ffffff;
+  padding: 40px 38px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
   text-align: center;
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .login-icon {
@@ -231,7 +236,7 @@ body {
 }
 
 @media (max-width: 900px) {
-  .navbar {
+  .login-page .login-page .navbar {
     height: auto;
     padding: 20px;
   }
@@ -256,7 +261,7 @@ body {
 }
 
 @media (max-width: 650px) {
-  .navbar {
+  .login-page .login-page .navbar {
     flex-direction: column;
     gap: 20px;
   }
@@ -280,20 +285,24 @@ body {
   flex: 1;
 }
 .voice-btn {
-  border: 1px solid #c8d8c3;
-  background: #fff;
-  border-radius: 8px;
-  width: 42px;
-  height: 42px;
+  border: 1px solid #16a34a;
+  background: #16a34a;
+  border-radius: 10px;
+  width: 44px;
+  height: 44px;
   font-size: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #2e5e2e;
+  color: #ffffff;
   cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 .voice-btn:hover {
-  background: #eef5ec;
+  background: #15803d;
+  transform: translateY(-1px);
 }
 .voice-btn.listening {
   background: #ffe9e9;

@@ -1,201 +1,148 @@
-
 /* FarmOrbit - Register Page Styles */
- 
-* {
-  box-sizing: border-box;
-}
- 
-.register-page {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-  background-color: #eef6ee;
-}
- 
-/* ---------- LEFT PANEL ---------- */
-.register-left {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
-}
 
-.register-image {
+.register-page {
+  min-height: calc(100vh - 75px);
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
- 
-/* ---------- RIGHT PANEL ---------- */
-.register-right {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
-  background-color: #ffffff;
+  background: radial-gradient(circle at top left, #dcfce7 0%, #f8fafc 48%, #ecfdf5 100%);
 }
- 
-.register-card {
+
+.register-container {
   width: 100%;
-  max-width: 440px;
-  padding: 20px 10px;
+  max-width: 500px;
 }
- 
+
+.register-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 38px 36px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.register-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  background: #e8f5e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.register-card h1,
 .register-card h2 {
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 800;
-  color: #1f4d1f;
+  color: #1b5e20;
   text-align: center;
-  margin-bottom: 6px;
+  margin: 0 0 6px;
 }
- 
+
 .register-subtitle {
   text-align: center;
-  color: #6b7d6b;
-  font-size: 15px;
-  margin-bottom: 30px;
+  color: #5c6b62;
+  font-size: 14.5px;
+  margin: 0 0 26px;
 }
- 
-/* ---------- FORM ---------- */
-.input-group {
-  margin-bottom: 20px;
+
+.register-card .input-group {
+  margin-bottom: 18px;
 }
- 
-.input-group label {
+
+.register-card .input-group label {
   display: block;
-  font-weight: 700;
-  font-size: 14px;
-  color: #1f2d1f;
-  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #22322a;
+  margin-bottom: 6px;
 }
- 
-.input-group input,
-.input-group select {
+
+.register-card .input-group input,
+.register-card .input-group select {
   width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #cfe0cf;
+  padding: 12px 14px;
+  border: 1px solid #d5e0d4;
   border-radius: 10px;
-  font-size: 15px;
-  color: #333;
-  background-color: #fafffa;
+  font: inherit;
+  font-size: 14.5px;
+  color: #22322a;
+  background-color: #fbfcfa;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
- 
-.input-group input::placeholder {
-  color: #a8b8a8;
+
+.register-card .input-group input::placeholder {
+  color: #9aa89e;
 }
- 
-.input-group input:focus,
-.input-group select:focus {
-  border-color: #3f8a3f;
-  box-shadow: 0 0 0 3px rgba(63, 138, 63, 0.15);
+
+.register-card .input-group input:focus,
+.register-card .input-group select:focus {
+  border-color: #2e7d32;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
 }
- 
-.input-group select {
-  cursor: pointer;
-  appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232f6b2f' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");
-  background-repeat: no-repeat;
-  background-position: right 16px center;
-  padding-right: 40px;
-}
- 
-/* ---------- BUTTON ---------- */
+
 .register-btn {
   width: 100%;
-  padding: 14px;
-  margin-top: 10px;
-  background-color: #2f6b2f;
+  padding: 13px 18px;
+  margin-top: 8px;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   color: #ffffff;
   border: none;
   border-radius: 10px;
-  font-size: 16px;
+  font: inherit;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
- 
-.register-btn:hover {
-  background-color: #1f4d1f;
+
+.register-btn:hover:not(:disabled) {
+  background-color: #2e7d32;
+  transform: translateY(-1px);
 }
- 
-.register-btn:active {
-  transform: scale(0.98);
+
+.register-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
- 
-/* ---------- LOGIN LINK ---------- */
-.login-text {
+
+.login-link {
   text-align: center;
-  margin-top: 22px;
+  margin-top: 20px;
   font-size: 14px;
-  color: #6b7d6b;
+  color: #5c6b62;
 }
- 
-.login-text span {
-  color: #2f6b2f;
+
+.login-link a {
+  color: #1b5e20;
   font-weight: 700;
-  cursor: pointer;
-  margin-left: 4px;
+  text-decoration: none;
 }
- 
-.login-text span:hover {
+
+.login-link a:hover {
   text-decoration: underline;
 }
- 
-/* ---------- RESPONSIVE ---------- */
-@media (max-width: 900px) {
+
+@media (max-width: 520px) {
   .register-page {
-    flex-direction: column;
+    padding: 24px 16px;
   }
- 
-  .register-left {
-    padding: 40px 30px;
-    text-align: center;
-    align-items: center;
+
+  .register-card {
+    padding: 28px 20px;
   }
- 
-  .register-content p {
-    margin-left: auto;
-    margin-right: auto;
+
+  .register-card h1,
+  .register-card h2 {
+    font-size: 23px;
   }
- 
-  .register-features {
-    align-items: center;
-  }
- 
-  .farmorbit-logo {
-    position: static;
-    margin-bottom: 20px;
-    text-align: center;
-  }
-}
-.input-with-voice {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.input-with-voice input {
-  flex: 1;
-}
-.voice-btn {
-  border: 1px solid #c8d8c3;
-  background: #fff;
-  border-radius: 8px;
-  width: 42px;
-  height: 42px;
-  font-size: 18px;
-  cursor: pointer;
-   font-size: 20px;
-}
-.voice-btn.listening {
-  background: #ffe9e9;
-  border-color: #e57373;
-  animation: voicePulse 1s infinite;
-}
-@keyframes voicePulse {
-  50% { transform: scale(1.08); }
 }
