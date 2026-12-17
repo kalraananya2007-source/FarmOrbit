@@ -1,234 +1,220 @@
-import './Home.css';
 
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from "react-router-dom";
+import cropFeatureImage from "../assets/crop.jpg";
+import weatherFeatureImage from "../assets/weather.jpg";
+import communityFeatureImage from "../assets/community.jpg";
+import "./Home.css";
 
-import cropImg from '../assets/crop.jpg';
-import weatherImg from '../assets/weather.jpg';
-import communityImg from '../assets/community.jpg';
-
-import { useLanguage } from "../Languagecontext";
-
-// Features shown on the home page
 const features = [
   {
-    image: cropImg,
-    titleKey: 'cropManagement',
-    descKey: 'cropManagementText',
-    link: '/crop-recommendation',
-    
+    icon: "🌾",
+    image: cropFeatureImage,
+    imageAlt: "Healthy crop growing in a field",
+    title: "Smart Crop Management",
+    description:
+      "Organise your farming activities and explore crop recommendations based on your farming conditions."
   },
   {
-    image: weatherImg,
-    titleKey: 'weatherUpdates',
-    descKey: 'weatherText',
-    link: '/weather',
-    
+    icon: "🌦️",
+    image: weatherFeatureImage,
+    imageAlt: "Weather monitoring over agricultural farmland",
+    title: "Weather Insights",
+    description:
+      "Access weather information and understand how changing conditions may affect your farming activities."
   },
   {
-    image: communityImg,
-    titleKey: 'farmerCommunity',
-    descKey: 'farmerCommunityText',
-    link: '/farmer',
-    
-  },
+    icon: "📈",
+    image: communityFeatureImage,
+    imageAlt: "Farmers sharing agricultural knowledge",
+    title: "Agricultural Insights",
+    description:
+      "Explore useful agricultural information and make more informed farming decisions."
+  }
 ];
 
 function Home() {
-  const { t } = useLanguage();
-  const navigate = useNavigate();
-
   return (
-    <div className="home">
+    <main className="home-page">
 
-      {/* ================= HERO SECTION ================= */}
-      {/* Hero Section */}
-      <section className="hero">
+      {/* HERO SECTION */}
 
-        {/* Animated background elements */}
-        <div className="hero-sun"></div>
-
-        <div className="hero-cloud hero-cloud-1"></div>
-        <div className="hero-cloud hero-cloud-2"></div>
-
-        <div className="hero-particles">
-          <span>🌱</span>
-          <span>🌿</span>
-          <span>🍃</span>
-          <span>🌱</span>
-          <span>🍃</span>
-          <span>🌿</span>
-        </div>
+      <section className="hero-section" id="home">
+        <div className="hero-overlay"></div>
 
         <div className="hero-content">
 
-          <div className="hero-badge">
-            🌾 Smart Farming • Better Future
-          </div>
+          <span className="hero-label">
+            🌱 SMART AGRICULTURE PLATFORM
+          </span>
 
           <h1>
-            {t("welcome")}
+            Growing a Better
+            <br />
+            <span>Future Together.</span>
           </h1>
 
           <p>
-            {t("homeDescription")}
+            Empowering farmers with smarter tools, useful insights
+            and technology to make every farming decision count.
           </p>
 
-          <button
-            className="btn btn-primary hero-btn"
-            onClick={() => navigate("/register")}
-          >
-            <span>{t("getStarted")}</span>
-            <span className="hero-arrow">→</span>
-          </button>
+          <div className="hero-buttons">
+            <Link to="/register" className="hero-primary-btn">
+              Explore FarmOrbit →
+            </Link>
+
+            <a href="#features" className="hero-secondary-btn">
+              Discover More
+            </a>
+          </div>
+
+          <div className="hero-note">
+            Built for farmers. Designed for growth.
+          </div>
 
         </div>
+      </section>
 
-        {/* Decorative field waves */}
-        <div className="hero-field hero-field-back"></div>
-        <div className="hero-field hero-field-front"></div>
-</section>
-     
-      {
-        /* ================= FEATURES SECTION ================= */}
-      <section className="features">
+      {/* INTRODUCTION */}
 
-        <div className="section-heading">
-          
+      <section className="intro-section">
+        <div className="intro-content">
+          <span className="section-tag">WELCOME TO FARMORBIT</span>
 
-          <h2 className="section-title">
-            {t("whatWeOffer")}
+          <h2>
+            Bringing Technology
+            <br />
+            <span>Closer to Agriculture.</span>
           </h2>
 
-          <p className="section-subtitle">
-            {t("featuresSubtitle")}
+          <p>
+            Agriculture is the foundation of our future.
+            FarmOrbit brings farming information and useful digital
+            tools together in one accessible platform.
+            Our goal is to make agricultural technology simpler
+            and more accessible for everyone.
+          </p>
+        </div>
+
+        <div className="intro-highlight">
+          <div className="intro-icon">🌿</div>
+          <h3>Smarter Farming Starts Here</h3>
+          <p>
+            One platform to explore your farm, understand conditions
+            and discover better agricultural practices.
+          </p>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+
+      <section className="features-section" id="features">
+
+        <div className="section-heading">
+          <span className="section-tag">WHAT WE OFFER</span>
+
+          <h2>
+            Everything You Need
+            <br />
+            <span>To Grow Better.</span>
+          </h2>
+
+          <p>
+            Explore tools designed to support everyday farming needs.
           </p>
         </div>
 
         <div className="feature-grid">
 
-          {features.map((item, index) => (
-            <Link
-              to={item.link}
-              className="feature-card"
-              key={item.titleKey}
-              style={{ "--card-index": index }}
-            >
-
+          {features.map((feature, index) => (
+            <article className="feature-card" key={index}>
               <div className="feature-image">
-                <img
-                  src={item.image}
-                  alt={t(item.titleKey)}
-                />
-
-                <div className="feature-icon">
-                  {item.icon}
-                </div>
+                <img src={feature.image} alt={feature.imageAlt} />
               </div>
 
               <div className="feature-card-content">
+                <div className="feature-icon" aria-hidden="true">
+                  {feature.icon}
+                </div>
 
-                <h3>
-                  {t(item.titleKey)}
-                </h3>
+                <h3>{feature.title}</h3>
 
-                <p>
-                  {t(item.descKey)}
-                </p>
+                <p>{feature.description}</p>
 
-                <span className="feature-link">
-                  Explore <span>→</span>
-                </span>
-
+                <Link to="/login" className="feature-link">
+                  Explore feature <span aria-hidden="true">→</span>
+                </Link>
               </div>
-
-            </Link>
+            </article>
           ))}
 
         </div>
-
       </section>
 
+      {/* ABOUT */}
 
-      {/* ================= ABOUT SECTION ================= */}
-      <section className="about">
+      <section className="about-section" id="about">
 
-        <div className="about-decoration about-decoration-one"></div>
-        <div className="about-decoration about-decoration-two"></div>
-
-        <div className="about-content">
-
-          <span className="section-label">
-            ABOUT FARMORBIT
-          </span>
-
-          <h2 className="section-title">
-            {t("whyFarmOrbit")}
-          </h2>
-
-          <p className="about-text">
-            {t("aboutFarmOrbit")}
-          </p>
-
-          <div className="about-stats">
-
-            <div className="stat">
-              <span className="stat-icon"></span>
-              <strong>Smart</strong>
-              <span>Farming</span>
-            </div>
-
-            <div className="stat">
-              <span className="stat-icon"></span>
-              <strong>Real-time</strong>
-              <span>Information</span>
-            </div>
-
-            <div className="stat">
-              <span className="stat-icon"></span>
-              <strong>Connected</strong>
-              <span>Community</span>
-            </div>
-
+        <div className="about-image">
+          <div className="about-image-label">
+            <span>🌱</span>
+            Agriculture meets innovation
           </div>
-
         </div>
 
-      </section>
-
-
-      {/* ================= CTA SECTION ================= */}
-      <section className="cta">
-
-        <div className="cta-glow cta-glow-one"></div>
-        <div className="cta-glow cta-glow-two"></div>
-
-        <div className="cta-content">
-
-          <div className="cta-icon">
-            🌱
-          </div>
+        <div className="about-content">
+          <span className="section-tag">OUR PURPOSE</span>
 
           <h2>
-            {t("readyToExplore")}
+            Making Agriculture
+            <br />
+            <span>More Connected.</span>
           </h2>
 
           <p>
-            {t("joinCommunity")}
+            FarmOrbit is designed to bridge the gap between
+            traditional farming practices and modern technology.
+            We aim to provide farmers with accessible information
+            and digital tools that support informed decisions.
           </p>
 
-          <button
-            className="btn btn-primary cta-btn"
-            onClick={() => navigate("/register")}
-          >
-            <span>{t("joinNow")}</span>
-            <span className="hero-arrow">→</span>
-          </button>
+          <div className="about-points">
+            <div>✓ Easy-to-use digital tools</div>
+            <div>✓ Useful agricultural information</div>
+            <div>✓ Farmer-focused experience</div>
+          </div>
 
+          <Link to="/register" className="about-button">
+            Join FarmOrbit →
+          </Link>
         </div>
 
       </section>
 
-    </div>
+      {/* CALL TO ACTION */}
+
+      <section className="cta-section" id="contact">
+
+        <span>🌿 YOUR FARMING JOURNEY STARTS HERE</span>
+
+        <h2>
+          Let's Grow Something
+          <br />
+          <span>Great Together.</span>
+        </h2>
+
+        <p>
+          Take the next step towards a more informed
+          and connected farming experience.
+        </p>
+
+        <Link to="/register" className="cta-button">
+          Get Started Today →
+        </Link>
+
+      </section>
+
+    </main>
   );
 }
 
