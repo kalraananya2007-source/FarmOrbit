@@ -1,13 +1,28 @@
 
 .my-crops {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 100% !important;
+  min-height: calc(100vh - 75px);
   margin: 0 auto;
-  padding: 40px;
+  padding: 44px max(24px, calc((100% - 1180px) / 2)) 64px;
+  background:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.74) 0%, rgba(241, 245, 249, 0.84) 100%),
+    url("https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=1800&q=80&auto=format&fit=crop")
+    center/cover fixed no-repeat;
+  animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .my-crops h1 {
-  color: #1b5e20;
-  margin-bottom: 10px;
+  color: #ffffff;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 800;
+  margin-bottom: 8px;
+  padding: 32px 36px 12px;
+  border-radius: 20px 20px 0 0;
+  background:
+    linear-gradient(135deg, rgba(15, 61, 36, 0.92) 0%, rgba(22, 101, 52, 0.82) 100%),
+    url("https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1200&q=80&auto=format&fit=crop")
+    center/cover no-repeat;
 }
 
 .my-crops > p {
@@ -62,17 +77,24 @@
 /* Crop List */
 .crop-list {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
 /* Crop Card */
 .crop-card {
-  padding: 24px;
-  border-radius: 12px;
-  border: 1px solid #dcedc8;
-  background: white;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #e2e8e1;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(27, 94, 32, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.crop-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(27, 94, 32, 0.09);
+  border-color: #b7d7b5;
 }
 
 .crop-card h2 {
@@ -240,4 +262,140 @@
   .my-crops .crop-card:has(input) {
     max-width: 100%;
   }
+}
+
+@media (max-width: 1100px) {
+  .crop-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .my-crops {
+    padding: 24px 16px;
+  }
+
+  .crop-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .crop-search,
+  .crop-type-filter {
+    max-width: none;
+  }
+
+  .crop-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .crop-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Enhanced Crop Card Header, Meta, Status & Actions */
+.crop-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 4px solid #2e7d32;
+}
+
+.crop-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.crop-card-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1b5e20;
+}
+
+.crop-status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-growing {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.status-harvested {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.crop-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.crop-card-meta p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13.5px;
+  color: #4a5a50;
+}
+
+.crop-card-meta i {
+  color: #2e7d32;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.crop-card-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #eef2ed;
+}
+
+.crop-card-actions button {
+  flex: 1;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.crop-card-actions button:first-of-type {
+  background-color: #1b5e20;
+  color: #ffffff;
+}
+
+.crop-card-actions button:first-of-type:hover {
+  background-color: #2e7d32;
+}
+
+.crop-card-actions button:last-of-type {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.crop-card-actions button:last-of-type:hover {
+  background-color: #ffcdd2;
 }

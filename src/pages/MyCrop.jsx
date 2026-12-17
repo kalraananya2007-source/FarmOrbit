@@ -1,8 +1,9 @@
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import './MyCrop.css';
+import { API_BASE_URL, getAuthHeaders } from '../utils/api';
 
-const API_URL = 'http://localhost:5000/api/crops';
+const API_URL = `${API_BASE_URL}/api/crops`;
 
 function MyCrops() {
   const [crops, setCrops] = useState([]);
@@ -22,12 +23,12 @@ function MyCrops() {
   const [error, setError] = useState('');
 
   // Fetch crops from MongoDB through the backend
-  async function fetchCrops() {
+  const fetchCrops = useCallback(async function fetchCrops() {
     try {
       setLoading(true);
       setPageError('');
 
-      const response = await fetch(API_URL);
+      const response = await fetch(API_URL, { headers: getAuthHeaders() });
       const result = await response.json();
 
       if (!response.ok) {
@@ -44,11 +45,11 @@ function MyCrops() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   useEffect(() => {
     fetchCrops();
-  }, []);
+  }, [fetchCrops]);
 
   function editCrop(crop) {
     setEditingCrop(crop);
@@ -97,9 +98,7 @@ function MyCrops() {
         `${API_URL}/${editingCrop._id}`,
         {
           method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: getAuthHeaders(true),
           body: JSON.stringify({
             name: cropName.trim(),
             type: cropType.trim(),
@@ -142,6 +141,7 @@ function MyCrops() {
 
       const response = await fetch(`${API_URL}/${cropId}`, {
         method: 'DELETE',
+        headers: getAuthHeaders(),
       });
 
       const result = await response.json();
@@ -324,44 +324,65 @@ function MyCrops() {
         </p>
       ) : (
         <div className="crop-list">
-          {filteredCrops.map((crop) => (
-            <div className="crop-card" key={crop._id}>
-              <h2>{crop.name}</h2>
+          {filteredCrops.map((crop) => {
+            const isHarvested = crop.status === 'Harvested';
+            return (
+              <div className="crop-card" key={crop._id}>
+                <div className="crop-card-header">
+                  <h2>{crop.name}</h2>
+                  <span
+                    className={`crop-status-badge ${
+                      isHarvested ? 'status-harvested' : 'status-growing'
+                    }`}
+                  >
+                    {crop.status || 'Growing'}
+                  </span>
+                </div>
 
-              <p>
-                <strong>Type:</strong> {crop.type}
-              </p>
+                <div className="crop-card-meta">
+                  <p>
+                    <i className="bi bi-tags" aria-hidden="true" />
+                    <span>
+                      <strong>Type:</strong> {crop.type}
+                    </span>
+                  </p>
 
-              <p>
-                <strong>Location:</strong> {crop.location}
-              </p>
+                  <p>
+                    <i className="bi bi-geo-alt" aria-hidden="true" />
+                    <span>
+                      <strong>Location:</strong> {crop.location}
+                    </span>
+                  </p>
 
-              <p>
-                <strong>Planting Date:</strong>{' '}
-                {crop.plantingDate
-                  ? crop.plantingDate.slice(0, 10)
-                  : 'Not specified'}
-              </p>
+                  <p>
+                    <i className="bi bi-calendar-event" aria-hidden="true" />
+                    <span>
+                      <strong>Planted:</strong>{' '}
+                      {crop.plantingDate
+                        ? crop.plantingDate.slice(0, 10)
+                        : 'Not specified'}
+                    </span>
+                  </p>
+                </div>
 
-              <p>
-                <strong>Status:</strong> {crop.status || 'Growing'}
-              </p>
+                <div className="crop-card-actions">
+                  <button
+                    type="button"
+                    onClick={() => editCrop(crop)}
+                  >
+                    <i className="bi bi-pencil-square" aria-hidden="true" /> Edit
+                  </button>
 
-              <button
-                type="button"
-                onClick={() => editCrop(crop)}
-              >
-                Edit Crop
-              </button>
-
-              <button
-                type="button"
-                onClick={() => deleteCrop(crop._id)}
-              >
-                Delete Crop
-              </button>
-            </div>
-          ))}
+                  <button
+                    type="button"
+                    onClick={() => deleteCrop(crop._id)}
+                  >
+                    <i className="bi bi-trash" aria-hidden="true" /> Delete
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>
