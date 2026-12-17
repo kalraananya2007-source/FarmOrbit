@@ -1,0 +1,12 @@
+FarmOrbit additions extracted from FarmOrbitFinal.zip
+
+Contents: 5 React files and 6 MySQL scripts.
+Extract this ZIP into the ROOT of your farmorbit-eval1 project (the folder containing package.json).
+
+IMPORTANT:
+- This bundle intentionally excludes .env and backend/.env. Never copy secrets from another machine or commit them.
+- These files alone do not complete the integration. src/main.jsx must wrap App with AuthProvider; src/App.jsx must define public/protected routes and use ProtectedRoute.
+- FarmOrbitFinal.zip contains unresolved Git conflict markers in src/App.jsx. Do NOT copy its App.jsx directly.
+- AuthContext calls GET /api/auth/me, so the backend auth route and middleware must also be present and compatible.
+- Review/merge the changed common files from the final version rather than overwriting the entire project. Preserve local translations.
+- SQL scripts are separate MySQL deliverables; the current app backend uses MongoDB/Mongoose, so they do not automatically connect to it.

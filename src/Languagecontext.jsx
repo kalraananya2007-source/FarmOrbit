@@ -529,7 +529,6 @@ function languageForRegion(region) {
   return key ? REGION_TO_LANGUAGE[key] : "en";
 }
 
-// ---- Method 1: GPS (accurate, browser asks the user for permission) ----
 function getGpsPosition() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) return reject(new Error("no geolocation"));

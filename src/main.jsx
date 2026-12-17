@@ -7,12 +7,15 @@ import { LanguageProvider } from "./Languagecontext.jsx";
 import './styles/global.css'
 import App from './App.jsx'
 import "bootstrap-icons/font/bootstrap-icons.css";
+import { AuthProvider } from './context/AuthContext.jsx'
 createRoot(document.getElementById('root')).render(
 <StrictMode>
   <Provider store={store}>
     <BrowserRouter>
       <LanguageProvider>
-        <App />
+        <AuthProvider>
+            <App />
+          </AuthProvider>
       </LanguageProvider>
     </BrowserRouter>
   </Provider>

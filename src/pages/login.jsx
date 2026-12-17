@@ -4,6 +4,8 @@ import { useNavigate, Link } from "react-router-dom";
 import "./Login.css";
 import { useLanguage } from "../Languagecontext";
 import VoiceInput, { spokenToEmail } from "../VoiceInput";
+import { useAuth } from "../context/AuthContext";
+import { API_BASE_URL } from "../utils/api";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -13,6 +15,7 @@ function Login() {
   const [submitting, setSubmitting] = useState(false);
 
   const { t } = useLanguage();
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -38,7 +41,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+        `${API_BASE_URL}/api/auth/login`,
         {
           method: "POST",
           headers: {
@@ -61,17 +64,8 @@ function Login() {
         throw new Error("The server returned an invalid login response.");
       }
 
-      // Store the authentication session.
-      // Remember me controls whether the session survives browser restarts.
-      const storage = rememberMe ? localStorage : sessionStorage;
-
-      storage.setItem("token", data.token);
-      storage.setItem("user", JSON.stringify(data.user));
-
-      // Remove any previous session from the other storage.
-      const otherStorage = rememberMe ? sessionStorage : localStorage;
-      otherStorage.removeItem("token");
-      otherStorage.removeItem("user");
+      // Update AuthContext and save the session.
+      login(data.user, data.token, rememberMe);
 
       alert(data.message || t("loginSuccessful"));
 

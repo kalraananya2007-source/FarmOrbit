@@ -8,10 +8,13 @@ import VoiceInput, {
   spokenToEmail,
   spokenToPhone,
 } from "../VoiceInput";
+import { useAuth } from "../context/AuthContext";
+import { API_BASE_URL } from "../utils/api";
 
 function Register() {
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const { login } = useAuth();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -78,7 +81,7 @@ function Register() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+        `${API_BASE_URL}/api/auth/register`,
         {
           method: "POST",
           headers: {
@@ -102,9 +105,12 @@ function Register() {
         );
       }
 
-      // Save the authentication session returned by the backend.
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
+      if (!data.token || !data.user) {
+        throw new Error("The server returned an invalid registration response.");
+      }
+
+      // Register and save the new session in AuthContext.
+      login(data.user, data.token, true);
 
       alert(data.message || t("registrationSuccessful"));
 

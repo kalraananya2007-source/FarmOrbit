@@ -1,57 +1,72 @@
-import { Routes, Route } from 'react-router-dom';
 
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import MyFarms from "./pages/MyFarms";
-import Home from './pages/Home';
-import ComingSoon from './pages/ComingSoon';
+import { lazy, Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
 
-import Farmer from './components/farmer';
-import Weather from './weather/weather';
-import Profile from './components/profile.jsx';
-import Login from './pages/login';
-import CropRecommendations from './weather/croprec';
-import Register from './pages/Register';
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
 
-import AddCrop from './pages/AddCrop';
-import MyCrop from './pages/MyCrop';
+// Lazy loading
+const Home = lazy(() => import("./pages/Home"));
+const Login = lazy(() => import("./pages/login"));
+const Register = lazy(() => import("./pages/Register"));
+
+const Farmer = lazy(() => import("./components/farmer"));
+const Profile = lazy(() => import("./components/profile"));
+const Weather = lazy(() => import("./weather/weather"));
+const CropRecommendations = lazy(() => import("./weather/croprec"));
+
+const MyFarms = lazy(() => import("./pages/MyFarms"));
+const AddCrop = lazy(() => import("./pages/AddCrop"));
+const MyCrop = lazy(() => import("./pages/MyCrop"));
+const ComingSoon = lazy(() => import("./pages/ComingSoon"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
   return (
     <>
       <Navbar />
 
-      <Routes>
-        {/* Home Page */}
-        <Route path="/" element={<Home />} />
+      <Suspense
+        fallback={
+          <div className="loading">
+            Loading page...
+          </div>
+        }
+      >
+        <Routes>
 
-        {/* Farmer Module */}
-        <Route path="/farmer" element={<Farmer />} />
+          {/* Public Routes */}
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
 
-        {/* Profile Page */}
-        <Route path="/farmer/profile" element={<Profile />} />
+          {/* Protected Routes */}
+          <Route element={<ProtectedRoute />}>
 
-        {/* Weather Module */}
-        <Route path="/weather" element={<Weather />} />
+            <Route path="/farmer" element={<Farmer />} />
+            <Route path="/farmer/profile" element={<Profile />} />
 
-        <Route path="/my-farms" element={<MyFarms />} />
-        {/* Crop Recommendation */}
-        <Route path="/crop-recommendation" element={<CropRecommendations />} />
+            <Route path="/weather" element={<Weather />} />
+            <Route path="/my-farms" element={<MyFarms />} />
 
-        {/* Login */}
-        <Route path="/login" element={<Login />} />
+            <Route
+              path="/crop-recommendation"
+              element={<CropRecommendations />}
+            />
 
-        {/* Register */}
-        <Route path="/register" element={<Register />} />
+            <Route path="/add-crop" element={<AddCrop />} />
+            <Route path="/my-crops" element={<MyCrop />} />
 
-        {/* Crop Management */}
-        <Route path="/add-crop" element={<AddCrop />} />
-        <Route path="/my-crops" element={<MyCrop />} />
-        
+            <Route path="/coming-soon" element={<ComingSoon />} />
 
-        {/* Coming Soon */}
-        <Route path="/coming-soon" element={<ComingSoon />} />
-      </Routes>
+          </Route>
+
+          {/* 404 Page */}
+          <Route path="*" element={<NotFound />} />
+
+        </Routes>
+      </Suspense>
 
       <Footer />
     </>
