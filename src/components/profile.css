@@ -1,18 +1,24 @@
 
 .profile-page {
-  min-height: 100vh;
-  padding: 50px 20px;
-  background-color: #f5f8ed;
+  width: 100%;
+  min-height: calc(100vh - 75px);
+  padding: 48px 20px;
+  background:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.62) 0%, rgba(241, 245, 249, 0.72) 100%),
+    url("https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=1800&q=80&auto=format&fit=crop")
+    center/cover fixed no-repeat;
+  animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .profile-card {
-  width: 600px;
-  max-width: 90%;
+  width: 620px;
+  max-width: 100%;
   margin: auto;
-  padding: 30px;
-  background-color: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 36px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
 }
 
 .profile-card h2 {
