@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./weather.css";
 import { useSelector, useDispatch } from "react-redux";
 
@@ -208,12 +208,49 @@ function Weather() {
 
     const [searchText, setSearchText] = useState("");
     const [searchResults, setSearchResults] = useState([]);
+    const searchBoxRef = useRef(null);
+
+    useEffect(() => {
+        function handleClickOutside(event) {
+            if (searchBoxRef.current && !searchBoxRef.current.contains(event.target)) {
+                setSearchResults([]);
+            }
+        }
+        function handleEscape(event) {
+            if (event.key === "Escape") {
+                setSearchResults([]);
+            }
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        document.addEventListener("keydown", handleEscape);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+            document.removeEventListener("keydown", handleEscape);
+        };
+    }, []);
     const [searchLoading, setSearchLoading] = useState(false);
     const [searchError, setSearchError] = useState("");
     const [selectedDay, setSelectedDay] = useState(1);
 
     const days = currentWeather?.days || [];
     const day = days[selectedDay];
+
+    const conditionText = (day?.condition || day?.description || "").toLowerCase();
+    const weatherTheme = conditionText.includes("rain") ||
+        conditionText.includes("drizzle") ||
+        conditionText.includes("storm") ||
+        conditionText.includes("thunder") ||
+        conditionText.includes("shower")
+        ? "weather-theme-rainy"
+        : conditionText.includes("cloud") ||
+            conditionText.includes("overcast") ||
+            conditionText.includes("fog") ||
+            conditionText.includes("mist") ||
+            conditionText.includes("haze")
+          ? "weather-theme-cloudy"
+          : conditionText.includes("sun") || conditionText.includes("clear")
+            ? "weather-theme-sunny"
+            : "";
 
     // Search for Indian cities
     async function searchCity(event) {
@@ -396,7 +433,8 @@ function Weather() {
     ]);
 
     return (
-        <main className="weather-page">
+        <main className={`weather-page ${weatherTheme}`}>
+            <div className="weather-ambient-bg" aria-hidden="true" />
             <div className="weather-heading">
                 <span className="weather-eyebrow">🌱 FARMORBIT AGRICULTURE</span>
 
@@ -407,7 +445,7 @@ function Weather() {
                 </p>
             </div>
 
-            <form className="location-selectors" onSubmit={searchCity}>
+            <form className="location-selectors" ref={searchBoxRef} onSubmit={searchCity}>
                 <label htmlFor="weather-city-search">
                     Search an Indian city
                 </label>
